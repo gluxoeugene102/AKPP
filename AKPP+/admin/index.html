@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>АКПП Центр — CRM</title>
+<style>
+:root{--bg:#09090a;--panel:#121214;--panel2:#18181b;--line:#29292e;--text:#f4f4f5;--muted:#8d8d95;--red:#e5252b;--green:#29934a;--amber:#c48725;--blue:#337eb5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}button,input,select,textarea{font:inherit}.hidden{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 18%,#351014,#09090a 52%)}.login-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px}.brand{font-size:12px;letter-spacing:1.5px;color:#ff555b;font-weight:900}.muted{color:var(--muted);font-size:11px}
+input,select,textarea{background:#0d0d0f;border:1px solid #333338;color:#fff;border-radius:8px;padding:10px;outline:none}.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;background:var(--red);color:#fff}.btn.secondary{background:#1b1b1e;border:1px solid #34343a}.btn.sm{padding:7px 10px;font-size:10px}.full{width:100%}.login-form{display:grid;gap:11px;margin-top:18px}.error{color:#ff686d;font-size:11px;min-height:16px}
+.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}.side{border-right:1px solid var(--line);background:#0d0d0f;padding:20px 14px;position:sticky;top:0;height:100vh}.side-logo{font-weight:950;font-size:17px;margin:4px 7px 28px}.side-logo span{color:var(--red)}.navbtn{width:100%;text-align:left;border:0;background:none;color:#a0a0a7;padding:11px 12px;border-radius:8px;cursor:pointer;margin-bottom:4px}.navbtn.active,.navbtn:hover{background:#1b1b1e;color:#fff}.nav-count{float:right;background:#28282d;border-radius:99px;padding:1px 6px;font-size:8px}.side-bottom{position:absolute;bottom:18px;left:14px;right:14px}
+.main{min-width:0}.top{height:65px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;background:rgba(9,9,10,.94);backdrop-filter:blur(12px);z-index:5}.top h2{font-size:15px;margin:0}.wrap{max-width:1500px;margin:auto;padding:24px}.page-head{display:flex;justify-content:space-between;align-items:end;gap:18px}.page-head h1{font-size:29px;margin:0 0 4px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}.stat small{color:var(--muted);font-size:9px}.stat strong{display:block;font-size:24px;margin-top:4px}.stat .trend{font-size:8px;color:#6da97b}
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0 20px}.pipe{background:#111113;border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}.pipe:hover{border-color:#444}.pipe b{font-size:10px}.pipe strong{display:block;font-size:19px;margin-top:4px}.pipe span{font-size:8px;color:#777}
+.toolbar{display:grid;grid-template-columns:1.6fr repeat(3,.65fr) auto;gap:8px;margin-bottom:10px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:1200px}th,td{text-align:left;border-bottom:1px solid #242428;padding:11px 10px;font-size:10px;vertical-align:top}th{font-size:8px;color:#777;text-transform:uppercase;background:#0f0f11;position:sticky;top:0}.pill{display:inline-flex;padding:4px 7px;border-radius:99px;font-size:8px;font-weight:800}.s-new{background:#182f43;color:#76b7e8}.s-contacted{background:#362d17;color:#e3b957}.s-offer{background:#332031;color:#df8ed7}.s-won{background:#17351f;color:#76dc8b}.s-lost{background:#37191b;color:#ef7b80}.priority-high{color:#ff646a}.row-actions{display:flex;gap:5px}.empty{text-align:center;padding:45px;color:#777}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(590px,100%);background:#111113;border-left:1px solid var(--line);z-index:20;box-shadow:-25px 0 80px #0008;padding:22px;overflow:auto}.drawer-head{display:flex;justify-content:space-between}.close{width:35px;height:35px;background:none;border:1px solid #333;border-radius:7px;color:#fff;cursor:pointer}.drawer h2{margin:4px 0 18px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.box{background:#17171a;border:1px solid #29292e;border-radius:9px;padding:10px}.box.full{grid-column:1/-1}.box small{display:block;color:#777;font-size:8px;margin-bottom:4px}.box div{font-size:11px;word-break:break-word}.crm-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}.crm-form label{display:grid;gap:5px;font-size:8px;color:#888}.crm-form .full{grid-column:1/-1}.notes{display:grid;gap:7px;margin-top:14px}.note{background:#17171a;border-left:2px solid #555;padding:9px 11px;border-radius:5px}.note p{font-size:10px;margin:0 0 4px}.note small{color:#666;font-size:8px}
+.products-head{display:flex;justify-content:space-between;gap:10px;margin:15px 0}.product-editor{overflow:auto;border:1px solid var(--line);border-radius:12px}.product-editor table{min-width:1450px}.product-editor input,.product-editor select{padding:7px;font-size:9px;min-width:80px}.product-editor .name-input{min-width:250px}.savebar{position:sticky;bottom:15px;background:#18181bea;border:1px solid #34343a;border-radius:10px;padding:10px;display:flex;justify-content:space-between;align-items:center;margin-top:12px;backdrop-filter:blur(10px)}
+.badge-stock{color:#76db8a}.badge-zero{color:#ec757a}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{height:auto;position:static;border-right:0;border-bottom:1px solid var(--line);display:flex;gap:5px;overflow:auto}.side-logo,.side-bottom{display:none}.navbtn{width:auto;white-space:nowrap}.stats{grid-template-columns:1fr 1fr}.pipeline{grid-template-columns:1fr 1fr}.toolbar{grid-template-columns:1fr}.wrap{padding:16px 10px}.detail-grid,.crm-form{grid-template-columns:1fr}.box.full,.crm-form .full{grid-column:auto}}
+
+.inventory-actions{display:grid;grid-template-columns:1.5fr .8fr .45fr auto;gap:7px;margin-top:10px}
+.reservation-box{background:#191c16;border:1px solid #34452d;border-radius:9px;padding:11px;margin-top:12px}
+.reservation-box strong{font-size:11px}.reservation-box p{font-size:9px;color:#99ad91;margin:4px 0 9px}
+.client-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.client-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px}.client-card h3{font-size:14px;margin:2px 0 5px}.client-card .metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}.client-card .metrics div{background:#18181b;padding:8px;border-radius:7px}.client-card .metrics small{display:block;color:#777;font-size:8px}.client-card .metrics b{font-size:12px}
+.movetype{font-weight:800}.move-reserve{color:#e6b557}.move-release{color:#8aa9c4}.move-sale{color:#76d98b}
+.profit{color:#79dc8e}.negative{color:#ef7479}
+@media(max-width:900px){.client-grid{grid-template-columns:1fr}.inventory-actions{grid-template-columns:1fr}}
+
+.order-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.order-card h3{margin:3px 0 6px;font-size:14px}.order-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.order-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.order-meta div{background:#18181b;border-radius:7px;padding:8px}.order-meta small{display:block;color:#777;font-size:8px}.order-meta b{font-size:11px}.finance-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.fin{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px}.fin small{color:#777;font-size:8px}.fin strong{display:block;font-size:20px;margin-top:4px}.positive{color:#74da88}.danger{color:#ef777c}
+.form-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;margin:14px 0}.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.form-grid label{display:grid;gap:5px;font-size:8px;color:#888}.form-grid .span2{grid-column:span 2}.form-grid .span4{grid-column:1/-1}
+@media(max-width:900px){.order-grid,.finance-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .span2,.form-grid .span4{grid-column:auto}}
+
+.analytics-list{display:grid;gap:8px}.analytics-row{display:grid;grid-template-columns:150px 1fr 120px;gap:10px;align-items:center;font-size:10px}.bar{height:10px;background:#202024;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#e5252b;border-radius:99px}
+.stock-summary{font-size:8px;white-space:nowrap}.stock-summary b{color:#76db8a}
+@media(max-width:700px){.analytics-row{grid-template-columns:100px 1fr 85px}}
+</style>
+</head>
+<body>
+<section class="login" id="loginView">
+ <div class="login-card"><div class="brand">АКПП ЦЕНТР · CRM</div><h1>Закрытая система</h1><p class="muted">Заявки, продажи и склад в одном месте.</p>
+ <form class="login-form" id="loginForm"><input id="adminUsername" placeholder="Логин" value="admin" required><input id="adminPassword" type="password" placeholder="Пароль" required><button class="btn full">Войти</button><div class="error" id="loginError"></div></form></div>
+</section>
+
+<section class="shell hidden" id="adminView">
+ <aside class="side">
+  <div class="side-logo"><span>АКПП</span> ЦЕНТР</div>
+  <button class="navbtn active" data-page="dashboard">▦ Обзор</button>
+  <button class="navbtn" data-page="leads">◎ Заявки <span class="nav-count" id="navLeadCount">0</span></button>
+  <button class="navbtn" data-page="products">⚙ Товары <span class="nav-count" id="navProductCount">0</span></button>
+  <button class="navbtn" data-page="clients">♙ Клиенты <span class="nav-count" id="navClientCount">0</span></button>
+  <button class="navbtn" data-page="inventory">⇄ Движение склада</button>
+  <button class="navbtn" data-page="orders">▤ Заказы <span class="nav-count" id="navOrderCount">0</span></button>
+  <button class="navbtn" data-page="suppliers">⌂ Поставщики</button>
+  <button class="navbtn" data-page="finance">₽ Финансы</button>
+  <button class="navbtn" data-page="analytics">◫ Аналитика</button>
+  <button class="navbtn" data-page="settings">⚙ Реквизиты</button>
+  <button class="navbtn" id="backupBtn">⇩ Резервная копия</button>
+  <div class="side-bottom"><button class="navbtn" id="logoutBtn">↪ Выйти</button></div>
+ </aside>
+ <main class="main">
+  <header class="top"><h2 id="pageTitle">Обзор</h2><div><span class="muted" id="currentUser"></span> · <span class="muted" id="lastUpdate"></span> <button class="btn secondary sm" id="refreshBtn">Обновить</button></div></header>
+  <div class="wrap">
+   <section id="dashboardPage">
+    <div class="page-head"><div><h1>Панель управления</h1><div class="muted">Продажи коробок передач и работа с заявками.</div></div></div>
+    <div class="stats">
+      <div class="stat"><small>Всего заявок</small><strong id="stTotal">0</strong><div class="trend">в базе</div></div>
+      <div class="stat"><small>Новые</small><strong id="stNew">0</strong><div class="trend">требуют ответа</div></div>
+      <div class="stat"><small>В работе</small><strong id="stWork">0</strong><div class="trend">контакт / предложение</div></div>
+      <div class="stat"><small>Продано</small><strong id="stWon">0</strong><div class="trend">закрытые сделки</div></div>
+      <div class="stat"><small>Сумма сделок</small><strong id="stValue">0 ₽</strong><div class="trend">по заполненным суммам</div></div>
+      <div class="stat"><small>В резерве</small><strong id="stReserved">0</strong><div class="trend">агрегатов</div></div>
+      <div class="stat"><small>Валовая прибыль</small><strong id="stProfit">0 ₽</strong><div class="trend">продажи минус закупка</div></div>
+    </div>
+    <h3>Воронка продаж</h3>
+    <div class="pipeline" id="pipeline"></div>
+    <h3>Последние заявки</h3><div class="table-wrap"><table><thead><tr><th>Дата</th><th>Статус</th><th>Телефон</th><th>VIN</th><th>Коробка</th><th>Сумма</th><th></th></tr></thead><tbody id="recentRows"></tbody></table></div>
+   </section>
+
+   <section id="leadsPage" class="hidden">
+    <div class="page-head"><div><h1>Заявки</h1><div class="muted">Воронка, клиенты, VIN и выбранные товары.</div></div><button class="btn secondary" id="exportBtn">Скачать CSV</button></div>
+    <div class="toolbar">
+      <input id="search" placeholder="VIN, телефон, коробка, OEM, артикул...">
+      <select id="statusFilter"><option value="">Все статусы</option><option value="new">Новая</option><option value="contacted">Связались</option><option value="offer">Предложение</option><option value="won">Продано</option><option value="lost">Отказ</option></select>
+      <select id="priorityFilter"><option value="">Любой приоритет</option><option value="high">Высокий</option><option value="normal">Обычный</option><option value="low">Низкий</option></select>
+      <select id="productFilter"><option value="">Все заявки</option><option value="with">С товаром</option><option value="without">Без товара</option></select>
+      <button class="btn secondary" id="clearFilters">Сбросить</button>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Дата</th><th>Статус</th><th>Приоритет</th><th>Клиент</th><th>VIN / авто</th><th>Выбранная коробка</th><th>След. контакт</th><th>Сумма</th><th></th></tr></thead><tbody id="leadRows"></tbody></table><div class="empty hidden" id="leadEmpty">Нет заявок.</div></div>
+   </section>
+
+   <section id="productsPage" class="hidden">
+    <div class="page-head"><div><h1>Товары и остатки</h1><div class="muted">Изменения после сохранения отображаются в публичном каталоге.</div></div><button class="btn" id="addProductBtn">+ Добавить товар</button></div>
+    <div class="products-head"><input id="productSearch" placeholder="Поиск по названию, OEM, артикулу..." style="max-width:420px"><div class="muted"><span id="stockTotal">0</span> шт. на складах</div></div>
+    <div class="product-editor"><table><thead><tr><th>Название</th><th>Марка</th><th>Тип</th><th>Код</th><th>OEM</th><th>Артикул</th><th>Цена</th><th>Закупка</th><th>Старая</th><th>Остаток</th><th>Резерв</th><th>Склады</th><th>Гарантия</th><th>Состояние</th><th></th></tr></thead><tbody id="productRows"></tbody></table></div>
+    <div class="savebar"><span class="muted" id="productSaveState">Изменения не сохранены автоматически.</span><button class="btn" id="saveProductsBtn">Сохранить каталог</button></div>
+   </section>
+
+   <section id="clientsPage" class="hidden">
+    <div class="page-head"><div><h1>Клиенты</h1><div class="muted">Карточки клиентов формируются автоматически по телефону и VIN.</div></div></div>
+    <div class="products-head"><input id="clientSearch" placeholder="Телефон, VIN, автомобиль..." style="max-width:420px"><div class="muted"><span id="clientCount">0</span> клиентов</div></div>
+    <div class="client-grid" id="clientGrid"></div>
+   </section>
+
+   <section id="inventoryPage" class="hidden">
+    <div class="page-head"><div><h1>Движение склада</h1><div class="muted">Резервы, снятие резервов и списание при продаже.</div></div></div>
+    <div class="stats">
+      <div class="stat"><small>Всего единиц</small><strong id="invQty">0</strong></div>
+      <div class="stat"><small>В резерве</small><strong id="invReserved">0</strong></div>
+      <div class="stat"><small>Доступно</small><strong id="invAvailable">0</strong></div>
+      <div class="stat"><small>Стоимость склада</small><strong id="invCost">0 ₽</strong></div>
+      <div class="stat"><small>Розничная стоимость</small><strong id="invRetail">0 ₽</strong></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Дата</th><th>Операция</th><th>Товар</th><th>Артикул</th><th>Количество</th><th>Склад</th><th>Заявка</th><th>Финансы</th></tr></thead><tbody id="movementRows"></tbody></table><div class="empty hidden" id="movementEmpty">Движений пока нет.</div></div>
+   </section>
+
+   <section id="ordersPage" class="hidden">
+    <div class="page-head"><div><h1>Заказы</h1><div class="muted">Оформленные сделки, документы и финансовые показатели.</div></div></div>
+    <div class="products-head"><input id="orderSearch" placeholder="Номер заказа, телефон, VIN..." style="max-width:420px"><div class="muted"><span id="orderCount">0</span> заказов</div></div>
+    <div class="order-grid" id="orderGrid"></div>
+   </section>
+
+   <section id="suppliersPage" class="hidden">
+    <div class="page-head"><div><h1>Поставщики и закупки</h1><div class="muted">Приход товара автоматически увеличивает складской остаток.</div></div></div>
+    <div class="form-panel">
+      <h3>Новый поставщик</h3>
+      <form class="form-grid" id="supplierForm"><label>Название<input id="supName" required></label><label>Телефон<input id="supPhone"></label><label>Email<input id="supEmail"></label><label>Страна<input id="supCountry"></label><label class="span4">Комментарий<input id="supComment"></label><button class="btn" type="submit">Добавить поставщика</button></form>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Поставщик</th><th>Телефон</th><th>Email</th><th>Страна</th><th>Комментарий</th></tr></thead><tbody id="supplierRows"></tbody></table></div>
+    <div class="form-panel">
+      <h3>Оформить приход товара</h3>
+      <form class="form-grid" id="purchaseForm"><label>Поставщик<select id="purchaseSupplier"></select></label><label class="span2">Товар<select id="purchaseProduct"></select></label><label>Количество<input id="purchaseQty" type="number" min="1" value="1"></label><label>Закупка за 1 шт., ₽<input id="purchaseCost" type="number" min="0"></label><label>Склад<input id="purchaseWarehouse" value="Москва"></label><label>Накладная<input id="purchaseInvoice"></label><label class="span4">Комментарий<input id="purchaseComment"></label><button class="btn" type="submit">Принять на склад</button></form>
+    </div>
+    <h3>Последние закупки</h3><div class="table-wrap"><table><thead><tr><th>Дата</th><th>Поставщик</th><th>Товар</th><th>Кол-во</th><th>Закупка</th><th>Сумма</th><th>Склад</th><th>Накладная</th></tr></thead><tbody id="purchaseRows"></tbody></table></div>
+   </section>
+
+   <section id="financePage" class="hidden">
+    <div class="page-head"><div><h1>Финансы</h1><div class="muted">Выручка, себестоимость, расходы и чистая прибыль.</div></div></div>
+    <div class="finance-grid" id="financeCards"></div>
+    <div class="form-panel">
+      <h3>Добавить расход</h3>
+      <form class="form-grid" id="expenseForm"><label>Категория<select id="expenseCategory"><option>Доставка</option><option>Ремонт агрегата</option><option>Реклама</option><option>Зарплата</option><option>Аренда</option><option>Комиссия</option><option>Прочее</option></select></label><label>Сумма, ₽<input id="expenseAmount" type="number" min="0" required></label><label class="span2">Описание<input id="expenseDescription"></label><button class="btn" type="submit">Добавить расход</button></form>
+    </div>
+    <h3>Отчет по месяцам</h3><div class="table-wrap"><table><thead><tr><th>Месяц</th><th>Выручка</th><th>Себестоимость проданного</th><th>Валовая прибыль</th><th>Расходы</th><th>Чистая прибыль</th><th>Закупки</th></tr></thead><tbody id="financeRows"></tbody></table></div>
+    <h3>Расходы</h3><div class="table-wrap"><table><thead><tr><th>Дата</th><th>Категория</th><th>Описание</th><th>Сумма</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+   </section>
+
+   <section id="analyticsPage" class="hidden">
+    <div class="page-head"><div><h1>Аналитика продаж</h1><div class="muted">Какие автомобили, агрегаты и менеджеры дают больше выручки.</div></div></div>
+    <div class="finance-grid" id="analyticsSummary"></div>
+    <div class="form-panel"><h3>Продажи по маркам</h3><div id="brandAnalytics"></div></div>
+    <div class="form-panel"><h3>Продажи по менеджерам</h3><div id="managerAnalytics"></div></div>
+    <div class="form-panel"><h3>Динамика по месяцам</h3><div class="table-wrap"><table><thead><tr><th>Месяц</th><th>Заказов</th><th>Выручка</th><th>Валовая прибыль</th></tr></thead><tbody id="analyticsMonths"></tbody></table></div></div>
+   </section>
+
+   <section id="settingsPage" class="hidden">
+    <div class="page-head"><div><h1>Реквизиты и документы</h1><div class="muted">Эти данные используются в счете и гарантийном талоне.</div></div></div>
+    <form class="form-panel form-grid" id="settingsForm">
+      <label>Название бренда<input id="setName"></label><label class="span2">Юридическое название<input id="setLegal"></label><label>ИНН<input id="setInn"></label>
+      <label>КПП<input id="setKpp"></label><label>ОГРН<input id="setOgrn"></label><label class="span2">Юридический адрес<input id="setAddress"></label>
+      <label class="span2">Банк<input id="setBank"></label><label>БИК<input id="setBik"></label><label>Расчетный счет<input id="setAccount"></label>
+      <label class="span2">Корр. счет<input id="setCorr"></label><label>Телефон<input id="setPhone"></label><label>Email<input id="setEmail"></label>
+      <label class="span4">Текст условий гарантии<textarea id="setWarranty" rows="5"></textarea></label>
+      <button class="btn" type="submit">Сохранить реквизиты</button>
+    </form>
+   </section>
+  </div>
+ </main>
+</section>
+
+<aside class="drawer hidden" id="drawer">
+ <div class="drawer-head"><div><div class="brand">КАРТОЧКА ЗАЯВКИ</div><h2 id="drawerTitle">Заявка</h2></div><button class="close" id="closeDrawer">×</button></div>
+ <div class="detail-grid" id="drawerDetails"></div>
+ <form class="crm-form" id="crmForm">
+   <label>Статус<select id="crmStatus"><option value="new">Новая</option><option value="contacted">Связались</option><option value="offer">Предложение отправлено</option><option value="won">Продано</option><option value="lost">Отказ</option></select></label>
+   <label>Приоритет<select id="crmPriority"><option value="high">Высокий</option><option value="normal">Обычный</option><option value="low">Низкий</option></select></label>
+   <label>Ответственный<input id="crmManager" placeholder="Имя менеджера"></label>
+   <label>Сумма сделки, ₽<input id="crmValue" type="number" min="0" step="1000"></label>
+   <label class="full">Следующий контакт<input id="crmNext" type="datetime-local"></label>
+   <label class="full">Добавить заметку<textarea id="crmNote" rows="3" placeholder="Что обсудили с клиентом..."></textarea></label>
+   <button class="btn full" type="submit">Сохранить изменения</button>
+ </form>
+ <div class="reservation-box">
+   <strong>Резерв товара под клиента</strong>
+   <p id="reservationState">Нет активного резерва.</p>
+   <div class="inventory-actions">
+     <select id="reserveProduct"></select>
+     <select id="reserveWarehouse"></select>
+     <input id="reserveQty" type="number" min="1" value="1">
+     <button class="btn secondary sm" id="reserveBtn" type="button">Зарезервировать</button>
+   </div>
+   <div class="row-actions" style="margin-top:8px">
+     <button class="btn secondary sm" id="releaseBtn" type="button">Снять резерв</button>
+     <button class="btn sm" id="saleBtn" type="button">Продать и списать</button>
+   </div>
+ </div>
+ <div style="margin:14px 0"><button class="btn full" id="createOrderBtn" type="button">Создать заказ из заявки</button></div>
+ <div class="notes" id="crmNotes"></div>
+</aside>
+
+<script>
+let submissions=[], products=[], movements=[], orders=[], suppliers=[], purchases=[], financeEntries=[], financeReport=[], analytics={}, companySettings={}, currentLead=null, currentUser=null, productsDirty=false;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>new Intl.NumberFormat('ru-RU').format(Number(n)||0)+' ₽';
+
+async function api(path,options={}){const r=await fetch('/.netlify/functions/'+path,{credentials:'same-origin',...options});if(r.status===401)throw new Error('UNAUTHORIZED');const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Ошибка');return d}
+async function checkAuth(){try{const r=await api('admin-auth');currentUser=r.user;showAdmin();renderUser();await loadAll()}catch(e){showLogin()}}
+function showLogin(){$('#loginView').classList.remove('hidden');$('#adminView').classList.add('hidden')}
+function showAdmin(){$('#loginView').classList.add('hidden');$('#adminView').classList.remove('hidden')}
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();$('#loginError').textContent='';try{const r=await api('admin-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('#adminUsername').value,password:$('#adminPassword').value})});currentUser=r.user;showAdmin();renderUser();await loadAll()}catch(e){$('#loginError').textContent='Неверный пароль или ошибка входа.'}})
+$('#logoutBtn').addEventListener('click',async()=>{try{await api('admin-logout',{method:'POST'})}catch{}showLogin()})
+$('#refreshBtn').addEventListener('click',loadAll);
+
+const statusLabels={new:'Новая',contacted:'Связались',offer:'Предложение',won:'Продано',lost:'Отказ'};
+const statusClass=s=>'s-'+(s||'new');
+const val=(s,k)=>(s.data&&s.data[k])||'';
+const crm=s=>s.crm||{status:'new',priority:'normal',notes:[]};
+const created=s=>s.created_at||'';
+
+function renderUser(){
+ if(!currentUser)return;
+ $('#currentUser').textContent=`${currentUser.name||currentUser.username} · ${currentUser.role}`;
+ const role=currentUser.role;
+ // UI restrictions are convenience only; server functions enforce permissions too.
+ if(role==='manager'){$$('#productsPage input,#productsPage select,#saveProductsBtn,#addProductBtn').forEach(x=>x.disabled=true)}
+ if(role==='accountant'){$$('.navbtn[data-page="leads"],.navbtn[data-page="clients"]').forEach(x=>x.style.display='none')}
+ if(role==='warehouse'){$$('.navbtn[data-page="finance"],.navbtn[data-page="analytics"],.navbtn[data-page="settings"]').forEach(x=>x.style.display='none')}
+ if(role!=='owner')$('#backupBtn').style.display='none';
+}
+
+async function loadAll(){
+  try{
+    const calls=[api('admin-submissions'),api('admin-products'),api('admin-inventory-history'),api('admin-orders'),api('admin-suppliers'),api('admin-purchases')];
+    if(currentUser?.role!=='warehouse')calls.push(api('admin-finance').catch(()=>({entries:[],report:[]})),api('admin-analytics').catch(()=>({})),api('admin-settings').catch(()=>({settings:{}})));
+    const rs=await Promise.all(calls);
+    const [l,p,m,o,s,pu]=rs;const f=rs[6]||{},an=rs[7]||{},st=rs[8]||{};
+    submissions=l.submissions||[]; products=p.products||[]; movements=m.movements||[]; orders=o.orders||[]; suppliers=s.suppliers||[]; purchases=pu.purchases||[]; financeEntries=f.entries||[]; financeReport=f.report||[];analytics=an||{};companySettings=st.settings||{};
+    $('#navLeadCount').textContent=submissions.length;$('#navProductCount').textContent=products.length;$('#navOrderCount').textContent=orders.length;
+    renderClients();renderInventory();renderOrders();renderSuppliers();renderFinance();renderAnalytics();renderSettings();
+    $('#lastUpdate').textContent='Обновлено '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+    renderDashboard();renderLeads();renderProducts();
+  }catch(e){if(e.message==='UNAUTHORIZED')showLogin();else alert('Ошибка загрузки: '+e.message)}
+}
+function renderDashboard(){
+  const count=s=>submissions.filter(x=>(crm(x).status||'new')===s).length;
+  $('#stTotal').textContent=submissions.length;$('#stNew').textContent=count('new');$('#stWork').textContent=count('contacted')+count('offer');$('#stWon').textContent=count('won');
+  $('#stValue').textContent=money(submissions.filter(x=>crm(x).status==='won').reduce((a,x)=>a+Number(crm(x).deal_value||0),0));
+  $('#stReserved').textContent=products.reduce((a,p)=>a+Number(p.reserved||0),0);
+  const grossProfit=submissions.filter(x=>crm(x).status==='won').reduce((a,x)=>{
+    const c=crm(x), sold=c.sold_product; return a + Number(c.deal_value||0) - Number(sold?.costPrice||0)*Number(sold?.qty||0);
+  },0);
+  $('#stProfit').textContent=money(grossProfit);
+  $('#pipeline').innerHTML=['new','contacted','offer','won','lost'].map(s=>`<div class="pipe" data-status="${s}"><b>${statusLabels[s]}</b><strong>${count(s)}</strong><span>${money(submissions.filter(x=>crm(x).status===s).reduce((a,x)=>a+Number(crm(x).deal_value||0),0))}</span></div>`).join('');
+  $$('.pipe').forEach(x=>x.addEventListener('click',()=>{showPage('leads');$('#statusFilter').value=x.dataset.status;renderLeads()}));
+  $('#recentRows').innerHTML=submissions.slice(0,8).map(rowHtmlSimple).join('');
+  bindOpen();
+}
+function rowHtmlSimple(s){
+ const c=crm(s),d=s.data||{};
+ return `<tr><td>${created(s)?new Date(created(s)).toLocaleString('ru-RU'):'—'}</td><td><span class="pill ${statusClass(c.status)}">${statusLabels[c.status]||'Новая'}</span></td><td>${esc(d.phone||'—')}</td><td>${esc(d.vin||'—')}</td><td>${esc(d.selected_product||d.part||'—')}</td><td>${money(c.deal_value)}</td><td><button class="btn secondary sm openLead" data-id="${s.id}">Открыть</button></td></tr>`
+}
+function leadFiltered(){
+ const q=$('#search').value.toLowerCase().trim(),st=$('#statusFilter').value,pr=$('#priorityFilter').value,pf=$('#productFilter').value;
+ return submissions.filter(s=>{const c=crm(s),prod=!!val(s,'selected_product'),hay=JSON.stringify(s.data||{}).toLowerCase();return(!q||hay.includes(q))&&(!st||c.status===st)&&(!pr||c.priority===pr)&&(!pf||(pf==='with'?prod:!prod))})
+}
+function renderLeads(){
+ const items=leadFiltered();
+ $('#leadRows').innerHTML=items.map(s=>{const c=crm(s),d=s.data||{};return `<tr>
+ <td>${created(s)?new Date(created(s)).toLocaleString('ru-RU'):'—'}</td>
+ <td><span class="pill ${statusClass(c.status)}">${statusLabels[c.status]||'Новая'}</span></td>
+ <td class="${c.priority==='high'?'priority-high':''}">${c.priority==='high'?'● Высокий':c.priority==='low'?'Низкий':'Обычный'}</td>
+ <td><strong>${esc(d.phone||'—')}</strong><br><span class="muted">${esc(d.email||'')}</span></td>
+ <td><strong>${esc(d.vin||'—')}</strong><br><span class="muted">${esc([d.brand,d.model,d.modelYear].filter(Boolean).join(' · '))}</span></td>
+ <td>${esc(d.selected_product||d.part||'—')}<br><span class="muted">${esc(d.selected_product_oem||'')}</span></td>
+ <td>${c.next_contact?new Date(c.next_contact).toLocaleString('ru-RU'):'—'}</td><td>${money(c.deal_value)}</td>
+ <td><button class="btn secondary sm openLead" data-id="${s.id}">Открыть</button></td></tr>`}).join('');
+ $('#leadEmpty').classList.toggle('hidden',!!items.length);bindOpen();
+}
+function bindOpen(){$$('.openLead').forEach(b=>b.onclick=()=>openLead(b.dataset.id))}
+['search','statusFilter','priorityFilter','productFilter'].forEach(id=>$('#'+id).addEventListener('input',renderLeads));
+$('#clearFilters').onclick=()=>{['search','statusFilter','priorityFilter','productFilter'].forEach(id=>$('#'+id).value='');renderLeads()};
+
+function openLead(id){
+ currentLead=submissions.find(s=>s.id===id);if(!currentLead)return;const d=currentLead.data||{},c=crm(currentLead);
+ $('#drawerTitle').textContent=d.phone||d.vin||'Заявка';
+ const labels={phone:'Телефон',email:'Email',vin:'VIN',brand:'Марка',model:'Модель',modelYear:'Модель / год',part:'Запрос',comment:'Комментарий',selected_product:'Выбранная коробка',selected_product_sku:'Артикул',selected_product_oem:'OEM',selected_product_price:'Цена товара'};
+ $('#drawerDetails').innerHTML=[['Дата',created(currentLead)?new Date(created(currentLead)).toLocaleString('ru-RU'):'—'],...Object.entries(d).filter(([k])=>!['form-name','bot-field'].includes(k)).map(([k,v])=>[labels[k]||k,v])].map(([k,v])=>`<div class="box ${k==='Комментарий'?'full':''}"><small>${esc(k)}</small><div>${esc(v||'—')}</div></div>`).join('');
+ $('#crmStatus').value=c.status||'new';$('#crmPriority').value=c.priority||'normal';$('#crmManager').value=c.manager||'';$('#crmValue').value=c.deal_value||'';$('#crmNext').value=c.next_contact?String(c.next_contact).slice(0,16):'';$('#crmNote').value='';
+ $('#crmNotes').innerHTML=(c.notes||[]).map(n=>`<div class="note"><p>${esc(n.text)}</p><small>${new Date(n.at).toLocaleString('ru-RU')}</small></div>`).join('')||'<div class="muted">Заметок пока нет.</div>';
+ const r=c.reservation;
+ $('#reservationState').innerHTML=r?`<b>${esc(r.name)}</b> · ${r.qty} шт. · ${esc(r.sku||'')}`:'Нет активного резерва.';
+ $('#reserveProduct').innerHTML='<option value="">Выбрать товар</option>'+products.filter(p=>Number(p.qty||0)-Number(p.reserved||0)>0).map(p=>`<option value="${p.id}">${esc(p.name)} · доступно ${Math.max(0,Number(p.qty||0)-Number(p.reserved||0))} шт.</option>`).join('');
+ function fillWarehouses(){const p=products.find(x=>Number(x.id)===Number($('#reserveProduct').value));$('#reserveWarehouse').innerHTML=p?Object.entries(p.stocks||{}).filter(([w,s])=>Number(s.qty||0)-Number(s.reserved||0)>0).map(([w,s])=>`<option value="${esc(w)}">${esc(w)} · свободно ${Number(s.qty||0)-Number(s.reserved||0)}</option>`).join(''):'<option value="">Склад</option>'}
+ $('#reserveProduct').onchange=fillWarehouses;
+ if(d.selected_product_sku){const matched=products.find(p=>p.sku===d.selected_product_sku);if(matched)$('#reserveProduct').value=matched.id}
+ fillWarehouses();
+ $('#releaseBtn').disabled=!r;$('#saleBtn').disabled=!r;$('#reserveBtn').disabled=!!r;
+ $('#drawer').classList.remove('hidden');
+}
+$('#closeDrawer').onclick=()=>$('#drawer').classList.add('hidden');
+$('#crmForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentLead)return;const body={id:currentLead.id,status:$('#crmStatus').value,priority:$('#crmPriority').value,manager:$('#crmManager').value,deal_value:Number($('#crmValue').value||0),next_contact:$('#crmNext').value,note:$('#crmNote').value};
+ const btn=e.submitter;btn.disabled=true;btn.textContent='Сохраняем…';
+ try{const r=await api('admin-lead-update',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});currentLead.crm=r.crm;renderDashboard();renderLeads();openLead(currentLead.id);btn.textContent='Сохранено ✓';setTimeout(()=>btn.textContent='Сохранить изменения',1500)}
+ catch(err){alert(err.message);btn.textContent='Сохранить изменения'}finally{btn.disabled=false}
+});
+
+function renderProducts(){
+ const q=$('#productSearch').value.toLowerCase().trim();const items=products.filter(p=>!q||[p.name,p.oem,p.sku,p.code,p.brand].join(' ').toLowerCase().includes(q));
+ $('#stockTotal').textContent=products.reduce((a,p)=>a+Number(p.qty||0),0);
+ $('#productRows').innerHTML=items.map(p=>`<tr data-id="${p.id}">
+ <td><input class="name-input" data-k="name" value="${esc(p.name)}"></td><td><input data-k="brand" value="${esc(p.brand)}"></td><td><select data-k="type">${['АКПП','CVT','DSG','Раздатка','Редуктор','TCM'].map(x=>`<option ${p.type===x?'selected':''}>${x}</option>`).join('')}</select></td>
+ <td><input data-k="code" value="${esc(p.code)}"></td><td><input data-k="oem" value="${esc(p.oem)}"></td><td><input data-k="sku" value="${esc(p.sku)}"></td><td><input type="number" data-k="price" value="${p.price||0}"></td><td><input type="number" data-k="costPrice" value="${p.costPrice||0}"></td><td><input type="number" data-k="oldPrice" value="${p.oldPrice||0}"></td>
+ <td><input type="number" min="0" data-k="qty" value="${p.qty||0}" class="${Number(p.qty)>0?'badge-stock':'badge-zero'}"></td><td><input type="number" min="0" data-k="reserved" value="${p.reserved||0}" disabled></td><td><div class="stock-summary">${Object.entries(p.stocks||{}).map(([w,s])=>`${esc(w)}: <b>${Number(s.qty||0)-Number(s.reserved||0)}</b>/${Number(s.qty||0)}`).join('<br>')||'—'}</div></td><td><input type="number" data-k="warranty" value="${p.warranty||0}"></td><td><select data-k="condition">${['Контрактная','Восстановленная','Новая'].map(x=>`<option ${p.condition===x?'selected':''}>${x}</option>`).join('')}</select></td>
+ <td><button class="btn secondary sm deleteProduct" data-id="${p.id}">Удалить</button></td></tr>`).join('');
+ $$('#productRows input,#productRows select').forEach(el=>el.addEventListener('input',()=>{const tr=el.closest('tr'),p=products.find(x=>String(x.id)===tr.dataset.id);if(!p)return;const k=el.dataset.k;p[k]=el.type==='number'?Number(el.value):el.value;if(k==='qty')p.stock=p.qty>0;productsDirty=true;$('#productSaveState').textContent='Есть несохраненные изменения';}));
+ $$('.deleteProduct').forEach(b=>b.onclick=()=>{if(confirm('Удалить товар из каталога?')){products=products.filter(p=>String(p.id)!==b.dataset.id);productsDirty=true;renderProducts()}});
+}
+$('#productSearch').addEventListener('input',renderProducts);
+$('#addProductBtn').onclick=()=>{products.unshift({id:Date.now(),brand:'',model:'',years:[2010,2026],type:'АКПП',code:'',name:'Новый товар',oem:'',sku:'',maker:'',gears:6,engine:'',drive:'Передний',condition:'Контрактная',warehouse:'Москва',warranty:6,price:0,costPrice:0,oldPrice:0,stock:false,qty:0,reserved:0,tested:false,popular:1,delivery:'Уточняйте у менеджера'});productsDirty=true;renderProducts()};
+$('#saveProductsBtn').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Сохраняем…';try{const r=await api('admin-products',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({products})});products=r.products;productsDirty=false;renderProducts();$('#productSaveState').textContent='Каталог сохранен и доступен на сайте';b.textContent='Сохранено ✓';setTimeout(()=>b.textContent='Сохранить каталог',1600)}catch(err){alert(err.message);b.textContent='Сохранить каталог'}finally{b.disabled=false}};
+
+
+
+async function createOrderFromLead(){
+ if(!currentLead)return;
+ const d=currentLead.data||{}, c=crm(currentLead);
+ const itemProduct=products.find(p=>p.sku===d.selected_product_sku)||products.find(p=>c.reservation&&Number(p.id)===Number(c.reservation.productId));
+ const items=itemProduct?[{productId:itemProduct.id,name:itemProduct.name,sku:itemProduct.sku,oem:itemProduct.oem,qty:c.reservation?.qty||1,price:Number(c.deal_value||itemProduct.price||0),costPrice:Number(itemProduct.costPrice||0)}]:[];
+ try{
+   const r=await api('admin-orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+     leadId:currentLead.id,
+     customer:{name:'',phone:d.phone||'',email:d.email||''},
+     vehicle:{brand:d.brand||'',model:d.model||d.modelYear||'',vin:d.vin||''},
+     items,
+     warranty_months:itemProduct?.warranty||0,
+     notes:d.comment||''
+   })});
+   orders.unshift(r.order);currentLead.crm={...c,order_id:r.order.id,order_number:r.order.number};
+   $('#createOrderBtn').textContent='Заказ '+r.order.number+' создан ✓';
+   renderOrders();$('#navOrderCount').textContent=orders.length;
+ }catch(e){alert(e.message)}
+}
+$('#createOrderBtn').onclick=createOrderFromLead;
+
+function renderOrders(){
+ if(!$('#orderGrid'))return;
+ const q=($('#orderSearch')?.value||'').toLowerCase().trim();
+ const items=orders.filter(o=>!q||JSON.stringify(o).toLowerCase().includes(q));
+ $('#orderCount').textContent=items.length;
+ $('#orderGrid').innerHTML=items.map(o=>`<article class="order-card"><div class="brand">${esc(o.number)}</div><h3>${esc(o.customer?.phone||'Клиент')}</h3><div class="muted">${esc([o.vehicle?.brand,o.vehicle?.model,o.vehicle?.vin].filter(Boolean).join(' · '))}</div><div class="order-meta"><div><small>Статус</small><b>${esc(o.status||'draft')}</b></div><div><small>Сумма</small><b>${money(o.total)}</b></div><div><small>Себестоимость</small><b>${money(o.cost)}</b></div><div><small>Маржа</small><b class="${Number(o.total)-Number(o.cost)>=0?'positive':'danger'}">${money(Number(o.total)-Number(o.cost))}</b></div></div><div class="row-actions"><button class="btn secondary sm orderStatus" data-id="${o.id}" data-status="paid">Оплачен</button><button class="btn secondary sm orderStatus" data-id="${o.id}" data-status="completed">Завершен</button><button class="btn secondary sm orderPrint" data-id="${o.id}" data-type="order">Заказ</button><button class="btn secondary sm orderPrint" data-id="${o.id}" data-type="invoice">Счет</button><button class="btn secondary sm orderPrint" data-id="${o.id}" data-type="warranty">Гарантия</button></div></article>`).join('');
+ $$('.orderStatus').forEach(b=>b.onclick=async()=>{const o=orders.find(x=>x.id===b.dataset.id);if(!o)return;const r=await api('admin-orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:o.id,status:b.dataset.status})});Object.assign(o,r.order);renderOrders();const f=await api('admin-finance');financeEntries=f.entries||[];financeReport=f.report||[];renderFinance()});
+ $$('.orderPrint').forEach(b=>b.onclick=()=>window.open('/.netlify/functions/admin-order-document?id='+encodeURIComponent(b.dataset.id)+'&type='+encodeURIComponent(b.dataset.type||'order'),'_blank'));
+}
+if($('#orderSearch'))$('#orderSearch').addEventListener('input',renderOrders);
+
+function renderSuppliers(){
+ if(!$('#supplierRows'))return;
+ $('#supplierRows').innerHTML=suppliers.map(s=>`<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.phone||'—')}</td><td>${esc(s.email||'—')}</td><td>${esc(s.country||'—')}</td><td>${esc(s.comment||'—')}</td></tr>`).join('');
+ $('#purchaseSupplier').innerHTML='<option value="">Без поставщика</option>'+suppliers.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+ $('#purchaseProduct').innerHTML=products.map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(p.sku)}</option>`).join('');
+ $('#purchaseRows').innerHTML=purchases.map(p=>{const s=suppliers.find(x=>x.id===p.supplierId);return`<tr><td>${new Date(p.created_at).toLocaleString('ru-RU')}</td><td>${esc(s?.name||'—')}</td><td>${esc(p.productName)}</td><td>${p.qty}</td><td>${money(p.unitCost)}</td><td>${money(p.total)}</td><td>${esc(p.warehouse)}</td><td>${esc(p.invoice||'—')}</td></tr>`}).join('');
+}
+$('#supplierForm')?.addEventListener('submit',async e=>{e.preventDefault();const r=await api('admin-suppliers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#supName').value,phone:$('#supPhone').value,email:$('#supEmail').value,country:$('#supCountry').value,comment:$('#supComment').value})});suppliers.push(r.supplier);e.target.reset();renderSuppliers()});
+$('#purchaseForm')?.addEventListener('submit',async e=>{e.preventDefault();const r=await api('admin-purchases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({supplierId:$('#purchaseSupplier').value,productId:Number($('#purchaseProduct').value),qty:Number($('#purchaseQty').value),unitCost:Number($('#purchaseCost').value),warehouse:$('#purchaseWarehouse').value,invoice:$('#purchaseInvoice').value,comment:$('#purchaseComment').value})});purchases.unshift(r.purchase);products=r.products||products;renderProducts();renderSuppliers();renderInventory();e.target.reset();$('#purchaseQty').value=1;$('#purchaseWarehouse').value='Москва'});
+
+function renderFinance(){
+ if(!$('#financeRows'))return;
+ const now=financeReport[0]||{revenue:0,cost:0,expenses:0,net:0};
+ $('#financeCards').innerHTML=`<div class="fin"><small>Выручка месяца</small><strong>${money(now.revenue)}</strong></div><div class="fin"><small>Себестоимость</small><strong>${money(now.cost)}</strong></div><div class="fin"><small>Расходы</small><strong class="danger">${money(now.expenses)}</strong></div><div class="fin"><small>Чистая прибыль</small><strong class="${Number(now.net)>=0?'positive':'danger'}">${money(now.net)}</strong></div>`;
+ $('#financeRows').innerHTML=financeReport.map(r=>`<tr><td>${esc(r.month)}</td><td>${money(r.revenue)}</td><td>${money(r.cost)}</td><td>${money(r.gross)}</td><td>${money(r.expenses)}</td><td class="${r.net>=0?'positive':'danger'}">${money(r.net)}</td><td>${money(r.purchases)}</td></tr>`).join('');
+ $('#expenseRows').innerHTML=financeEntries.filter(e=>e.type==='expense').map(e=>`<tr><td>${new Date(e.created_at).toLocaleString('ru-RU')}</td><td>${esc(e.category)}</td><td>${esc(e.description)}</td><td>${money(e.amount)}</td><td><button class="btn secondary sm deleteExpense" data-id="${e.id}">Удалить</button></td></tr>`).join('');
+ $$('.deleteExpense').forEach(b=>b.onclick=async()=>{if(!confirm('Удалить расход?'))return;await api('admin-finance?id='+encodeURIComponent(b.dataset.id),{method:'DELETE'});const f=await api('admin-finance');financeEntries=f.entries||[];financeReport=f.report||[];renderFinance()});
+}
+$('#expenseForm')?.addEventListener('submit',async e=>{e.preventDefault();await api('admin-finance',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'expense',category:$('#expenseCategory').value,amount:Number($('#expenseAmount').value),description:$('#expenseDescription').value})});e.target.reset();const f=await api('admin-finance');financeEntries=f.entries||[];financeReport=f.report||[];renderFinance()});
+
+
+async function inventoryAction(action){
+  if(!currentLead)return;
+  const productId=Number($('#reserveProduct').value||0),qty=Number($('#reserveQty').value||1);
+  if(action==='reserve'&&!productId){alert('Выберите товар для резерва');return}
+  if(action==='sale'&&!confirm('Подтвердить продажу? Товар будет списан со склада, заявка перейдет в статус «Продано».'))return;
+  try{
+    const r=await api('admin-inventory-action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,leadId:currentLead.id,productId:productId||crm(currentLead).reservation?.productId,qty,warehouse:$('#reserveWarehouse').value||crm(currentLead).reservation?.warehouse||''})});
+    products=r.products||products;currentLead.crm=r.crm||currentLead.crm;
+    const idx=submissions.findIndex(x=>x.id===currentLead.id);if(idx>=0)submissions[idx]=currentLead;
+    const mh=await api('admin-inventory-history');movements=mh.movements||[];
+    renderDashboard();renderLeads();renderProducts();renderInventory();openLead(currentLead.id);
+  }catch(e){alert(e.message)}
+}
+$('#reserveBtn').onclick=()=>inventoryAction('reserve');
+$('#releaseBtn').onclick=()=>inventoryAction('release');
+$('#saleBtn').onclick=()=>inventoryAction('sale');
+
+function clientKey(s){return val(s,'phone')||val(s,'vin')||s.id}
+function buildClients(){
+  const map=new Map();
+  submissions.forEach(s=>{
+    const k=clientKey(s),d=s.data||{},c=crm(s);
+    if(!map.has(k))map.set(k,{key:k,phone:d.phone||'',email:d.email||'',vin:d.vin||'',brand:d.brand||'',model:d.model||d.modelYear||'',leads:[],won:0,value:0,last:''});
+    const x=map.get(k);x.leads.push(s);if(c.status==='won'){x.won++;x.value+=Number(c.deal_value||0)}if(created(s)>x.last)x.last=created(s);if(!x.vin&&d.vin)x.vin=d.vin;
+  });return [...map.values()].sort((a,b)=>String(b.last).localeCompare(String(a.last)));
+}
+function renderClients(){
+ const all=buildClients(),q=($('#clientSearch')?.value||'').toLowerCase().trim(),items=all.filter(c=>!q||JSON.stringify(c).toLowerCase().includes(q));
+ if($('#navClientCount'))$('#navClientCount').textContent=all.length;if($('#clientCount'))$('#clientCount').textContent=items.length;
+ if(!$('#clientGrid'))return;
+ $('#clientGrid').innerHTML=items.map(c=>`<article class="client-card"><div class="brand">КЛИЕНТ</div><h3>${esc(c.phone||c.vin||'Без контакта')}</h3><div class="muted">${esc([c.brand,c.model,c.vin].filter(Boolean).join(' · '))}</div><div class="metrics"><div><small>Обращений</small><b>${c.leads.length}</b></div><div><small>Продаж</small><b>${c.won}</b></div><div><small>Выручка</small><b>${money(c.value)}</b></div><div><small>Последнее</small><b>${c.last?new Date(c.last).toLocaleDateString('ru-RU'):'—'}</b></div></div><button class="btn secondary sm clientOpen" data-id="${c.leads[0]?.id||''}">Последняя заявка</button></article>`).join('');
+ $$('.clientOpen').forEach(b=>b.onclick=()=>openLead(b.dataset.id));
+}
+if($('#clientSearch'))$('#clientSearch').addEventListener('input',renderClients);
+
+function renderInventory(){
+ if(!$('#movementRows'))return;
+ const qty=products.reduce((a,p)=>a+Number(p.qty||0),0),res=products.reduce((a,p)=>a+Number(p.reserved||0),0);
+ $('#invQty').textContent=qty;$('#invReserved').textContent=res;$('#invAvailable').textContent=qty-res;
+ $('#invCost').textContent=money(products.reduce((a,p)=>a+Number(p.costPrice||0)*Number(p.qty||0),0));
+ $('#invRetail').textContent=money(products.reduce((a,p)=>a+Number(p.price||0)*Number(p.qty||0),0));
+ const labels={reserve:'Резерв',release:'Снят резерв',sale:'Продажа'};
+ $('#movementRows').innerHTML=movements.map(m=>`<tr><td>${m.at?new Date(m.at).toLocaleString('ru-RU'):'—'}</td><td><span class="movetype move-${m.type}">${labels[m.type]||m.type}</span></td><td>${esc(m.name||'—')}</td><td>${esc(m.sku||'—')}</td><td>${m.qty||0}</td><td>${esc(m.warehouse||'—')}</td><td>${esc(m.leadId||'—')}</td><td>${m.type==='sale'?`Выручка ${money(m.dealValue)}<br><span class="profit">Маржа ${money(Number(m.dealValue||0)-Number(m.costPrice||0)*Number(m.qty||0))}</span>`:'—'}</td></tr>`).join('');
+ $('#movementEmpty').classList.toggle('hidden',!!movements.length);
+}
+
+
+$('#exportBtn').onclick=()=>{const rows=leadFiltered(),headers=['Дата','Статус','Телефон','Email','VIN','Марка','Модель','Коробка','OEM','Артикул','Сумма','Ответственный','Следующий контакт','Комментарий'];const csv=[headers,...rows.map(s=>{const d=s.data||{},c=crm(s);return[created(s),statusLabels[c.status],d.phone,d.email,d.vin,d.brand,d.model||d.modelYear,d.selected_product,d.selected_product_oem,d.selected_product_sku,c.deal_value,c.manager,c.next_contact,d.comment]})].map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\n');const blob=new Blob(["\ufeff"+csv],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='akpp-crm-'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(u)};
+
+
+function renderAnalytics(){
+ if(!$('#brandAnalytics'))return;
+ const barList=(arr,target,moneyMode=true)=>{const max=Math.max(1,...(arr||[]).map(x=>Number(x.value||0)));$(target).innerHTML=`<div class="analytics-list">${(arr||[]).map(x=>`<div class="analytics-row"><b>${esc(x.name)}</b><div class="bar"><i style="width:${Math.max(3,Number(x.value||0)/max*100)}%"></i></div><span>${moneyMode?money(x.value):x.value}</span></div>`).join('')}</div>`}
+ barList(analytics.byBrand||[],'#brandAnalytics',true);barList(analytics.byManager||[],'#managerAnalytics',true);
+ const months=analytics.months||[];$('#analyticsMonths').innerHTML=months.map(x=>`<tr><td>${x.month}</td><td>${x.orders}</td><td>${money(x.revenue)}</td><td>${money(x.profit)}</td></tr>`).join('');
+ const totalRevenue=months.reduce((a,x)=>a+Number(x.revenue||0),0),totalProfit=months.reduce((a,x)=>a+Number(x.profit||0),0),totalOrders=months.reduce((a,x)=>a+Number(x.orders||0),0);
+ $('#analyticsSummary').innerHTML=`<div class="fin"><small>Заказов</small><strong>${totalOrders}</strong></div><div class="fin"><small>Выручка</small><strong>${money(totalRevenue)}</strong></div><div class="fin"><small>Валовая прибыль</small><strong class="positive">${money(totalProfit)}</strong></div><div class="fin"><small>Средний чек</small><strong>${money(totalOrders?totalRevenue/totalOrders:0)}</strong></div>`;
+}
+function renderSettings(){
+ if(!$('#settingsForm'))return;const s=companySettings||{};
+ $('#setName').value=s.name||'';$('#setLegal').value=s.legal_name||'';$('#setInn').value=s.inn||'';$('#setKpp').value=s.kpp||'';$('#setOgrn').value=s.ogrn||'';$('#setAddress').value=s.address||'';$('#setBank').value=s.bank||'';$('#setBik').value=s.bik||'';$('#setAccount').value=s.account||'';$('#setCorr').value=s.corr_account||'';$('#setPhone').value=s.phone||'';$('#setEmail').value=s.email||'';$('#setWarranty').value=s.warranty_text||'';
+}
+$('#settingsForm')?.addEventListener('submit',async e=>{e.preventDefault();const body={name:$('#setName').value,legal_name:$('#setLegal').value,inn:$('#setInn').value,kpp:$('#setKpp').value,ogrn:$('#setOgrn').value,address:$('#setAddress').value,bank:$('#setBank').value,bik:$('#setBik').value,account:$('#setAccount').value,corr_account:$('#setCorr').value,phone:$('#setPhone').value,email:$('#setEmail').value,warranty_text:$('#setWarranty').value};const r=await api('admin-settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});companySettings=r.settings;alert('Реквизиты сохранены')});
+$('#backupBtn')?.addEventListener('click',()=>{window.location.href='/.netlify/functions/admin-backup'});
+
+
+function showPage(name){['dashboard','leads','products','clients','inventory','orders','suppliers','finance','analytics','settings'].forEach(p=>$('#'+p+'Page').classList.toggle('hidden',p!==name));$$('.navbtn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));const t={dashboard:'Обзор',leads:'Заявки',products:'Товары и остатки',clients:'Клиенты',inventory:'Движение склада',orders:'Заказы',suppliers:'Поставщики и закупки',finance:'Финансы',analytics:'Аналитика',settings:'Реквизиты и документы'};$('#pageTitle').textContent=t[name]||'Админ'}
+$$('.navbtn[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+checkAuth();
+</script>
+</body></html>

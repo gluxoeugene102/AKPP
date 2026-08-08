@@ -1,0 +1,434 @@
+[
+  {
+    "id": 1,
+    "brand": "BMW",
+    "model": "5 Series",
+    "years": [
+      2017,
+      2023
+    ],
+    "type": "АКПП",
+    "code": "ZF 8HP45",
+    "name": "АКПП ZF 8HP45 для BMW",
+    "oem": "24008607876",
+    "sku": "8HP45-00123",
+    "maker": "ZF",
+    "gears": 8,
+    "engine": "2.0–3.0 л",
+    "drive": "Задний",
+    "condition": "Контрактная",
+    "warehouse": "Москва",
+    "warranty": 12,
+    "price": 145000,
+    "oldPrice": 159000,
+    "stock": true,
+    "qty": 3,
+    "tested": true,
+    "popular": 10,
+    "delivery": "Отправка сегодня",
+    "costPrice": 99000,
+    "reserved": 0,
+    "stocks": {
+      "Москва": {
+        "qty": 3,
+        "reserved": 0
+      }
+    }
+  },
+  {
+    "id": 2,
+    "brand": "BMW",
+    "model": "X5",
+    "years": [
+      2014,
+      2022
+    ],
+    "type": "Раздатка",
+    "code": "ATC45L",
+    "name": "Раздаточная коробка ATC45L BMW xDrive",
+    "oem": "27108643149",
+    "sku": "ATC45L-00482",
+    "maker": "ZF",
+    "gears": 0,
+    "engine": "2.0–4.4 л",
+    "drive": "Полный",
+    "condition": "Восстановленная",
+    "warehouse": "Москва",
+    "warranty": 12,
+    "price": 128000,
+    "oldPrice": 139000,
+    "stock": true,
+    "qty": 2,
+    "tested": true,
+    "popular": 8,
+    "delivery": "Отправка сегодня",
+    "costPrice": 87000,
+    "reserved": 0,
+    "stocks": {
+      "Москва": {
+        "qty": 2,
+        "reserved": 0
+      }
+    }
+  },
+  {
+    "id": 3,
+    "brand": "Mercedes-Benz",
+    "model": "E-Class",
+    "years": [
+      2012,
+      2020
+    ],
+    "type": "АКПП",
+    "code": "722.9",
+    "name": "АКПП 7G-Tronic 722.9 Mercedes-Benz",
+    "oem": "A2212701702",
+    "sku": "722.9-00123",
+    "maker": "Mercedes-Benz",
+    "gears": 7,
+    "engine": "2.0–5.5 л",
+    "drive": "Задний",
+    "condition": "Контрактная",
+    "warehouse": "Европа",
+    "warranty": 6,
+    "price": 119000,
+    "oldPrice": 129000,
+    "stock": false,
+    "qty": 0,
+    "tested": true,
+    "popular": 9,
+    "delivery": "Под заказ 5–8 дней",
+    "costPrice": 81000,
+    "reserved": 0,
+    "stocks": {
+      "Европа": {
+        "qty": 0,
+        "reserved": 0
+      }
+    }
+  },
+  {
+    "id": 4,
+    "brand": "Volkswagen",
+    "model": "Golf",
+    "years": [
+      2012,
+      2020
+    ],
+    "type": "DSG",
+    "code": "DQ200",
+    "name": "DSG DQ200 0AM / 0CW 7-ступ.",
+    "oem": "0AM300058",
+    "sku": "DQ200-00198",
+    "maker": "VAG",
+    "gears": 7,
+    "engine": "1.2–1.8 л",
+    "drive": "Передний",
+    "condition": "Восстановленная",
+    "warehouse": "Москва",
+    "warranty": 12,
+    "price": 98000,
+    "oldPrice": 112000,
+    "stock": true,
+    "qty": 4,
+    "tested": true,
+    "popular": 10,
+    "delivery": "Отправка сегодня",
+    "costPrice": 67000,
+    "reserved": 0,
+    "stocks": {
+      "Москва": {
+        "qty": 4,
+        "reserved": 0
+      }
+    }
+  },
+  {
+    "id": 5,
+    "brand": "Audi",
+    "model": "A3",
+    "years": [
+      2009,
+      2018
+    ],
+    "type": "DSG",
+    "code": "DQ250",
+    "name": "DSG DQ250 02E 6-ступ. VAG",
+    "oem": "02E300052",
+    "sku": "DQ250-00317",
+    "maker": "Getrag",
+    "gears": 6,
+    "engine": "1.8–3.2 л",
+    "drive": "Передний",
+    "condition": "Контрактная",
+    "warehouse": "Санкт-Петербург",
+    "warranty": 6,
+    "price": 112000,
+    "oldPrice": 123000,
+    "stock": true,
+    "qty": 1,
+    "tested": false,
+    "popular": 8,
+    "delivery": "Отправка 1–2 дня",
+    "costPrice": 76000,
+    "reserved": 0,
+    "stocks": {
+      "Санкт-Петербург": {
+        "qty": 1,
+        "reserved": 0
+      }
+    }
+  },
+  {
+    "id": 6,
+    "brand": "Nissan",
+    "model": "Qashqai",
+    "years": [
+      2007,
+      2015
+    ],
+    "type": "CVT",
+    "code": "JF011E",
+    "name": "Вариатор Jatco JF011E RE0F10A",
+    "oem": "310201XF2C",
+    "sku": "JF011E-00874",
+    "maker": "Jatco",
+    "gears": 0,
+    "engine": "2.0–2.5 л",
+    "drive": "Передний",
+    "condition": "Восстановленная",
+    "warehouse": "Москва",
+    "warranty": 12,
+    "price": 135000,
+    "oldPrice": 149000,
+    "stock": true,
+    "qty": 2,
+    "tested": true,
+    "popular": 9,
+    "delivery": "Отправка сегодня",
+    "costPrice": 92000,
+    "reserved": 0,
+    "stocks": {
+      "Москва": {
+        "qty": 2,
+        "reserved": 0
+      }
+    }
+  },
+  {
+    "id": 7,
+    "brand": "Toyota",
+    "model": "Camry",
+    "years": [
+      2011,
+      2018
+    ],
+    "type": "АКПП",
+    "code": "Aisin U760E",
+    "name": "АКПП Aisin U760E Toyota / Lexus",
+    "oem": "3050033440",
+    "sku": "U760E-00123",
+    "maker": "Aisin",
+    "gears": 6,
+    "engine": "2.5–3.5 л",
+    "drive": "Передний",
+    "condition": "Контрактная",
+    "warehouse": "Европа",
+    "warranty": 6,
+    "price": 108000,
+    "oldPrice": 119000,
+    "stock": true,
+    "qty": 2,
+    "tested": true,
+    "popular": 7,
+    "delivery": "Отправка 3–5 дней",
+    "costPrice": 73000,
+    "reserved": 0,
+    "stocks": {
+      "Европа": {
+        "qty": 2,
+        "reserved": 0
+      }
+    }
+  },
+  {
+    "id": 8,
+    "brand": "Volkswagen",
+    "model": "Tiguan",
+    "years": [
+      2015,
+      2024
+    ],
+    "type": "DSG",
+    "code": "DQ500",
+    "name": "DSG DQ500 0BH / 0BT VAG",
+    "oem": "0BH300012",
+    "sku": "DQ500-00642",
+    "maker": "Getrag",
+    "gears": 7,
+    "engine": "2.0 л",
+    "drive": "Полный",
+    "condition": "Контрактная",
+    "warehouse": "Москва",
+    "warranty": 6,
+    "price": 169000,
+    "oldPrice": 185000,
+    "stock": true,
+    "qty": 3,
+    "tested": true,
+    "popular": 9,
+    "delivery": "Отправка сегодня",
+    "costPrice": 115000,
+    "reserved": 0,
+    "stocks": {
+      "Москва": {
+        "qty": 3,
+        "reserved": 0
+      }
+    }
+  },
+  {
+    "id": 9,
+    "brand": "Audi",
+    "model": "A6",
+    "years": [
+      2011,
+      2018
+    ],
+    "type": "TCM",
+    "code": "DL501 TCM",
+    "name": "Мехатроник / TCM DL501 S-Tronic",
+    "oem": "0B5927156",
+    "sku": "DL501-TCM-091",
+    "maker": "VAG",
+    "gears": 7,
+    "engine": "2.0–3.0 л",
+    "drive": "Полный",
+    "condition": "Восстановленная",
+    "warehouse": "Санкт-Петербург",
+    "warranty": 12,
+    "price": 79000,
+    "oldPrice": 88000,
+    "stock": true,
+    "qty": 5,
+    "tested": true,
+    "popular": 6,
+    "delivery": "Отправка 1–2 дня",
+    "costPrice": 54000,
+    "reserved": 0,
+    "stocks": {
+      "Санкт-Петербург": {
+        "qty": 5,
+        "reserved": 0
+      }
+    }
+  },
+  {
+    "id": 10,
+    "brand": "Chevrolet",
+    "model": "Cruze",
+    "years": [
+      2010,
+      2016
+    ],
+    "type": "АКПП",
+    "code": "6T40",
+    "name": "АКПП 6T40 Chevrolet / Opel",
+    "oem": "24265002",
+    "sku": "6T40-00123",
+    "maker": "GM",
+    "gears": 6,
+    "engine": "1.6–1.8 л",
+    "drive": "Передний",
+    "condition": "Контрактная",
+    "warehouse": "Москва",
+    "warranty": 6,
+    "price": 75000,
+    "oldPrice": 85000,
+    "stock": false,
+    "qty": 0,
+    "tested": false,
+    "popular": 6,
+    "delivery": "Под заказ 4–7 дней",
+    "costPrice": 51000,
+    "reserved": 0,
+    "stocks": {
+      "Москва": {
+        "qty": 0,
+        "reserved": 0
+      }
+    }
+  },
+  {
+    "id": 11,
+    "brand": "Nissan",
+    "model": "X-Trail",
+    "years": [
+      2014,
+      2021
+    ],
+    "type": "CVT",
+    "code": "JF016E",
+    "name": "Вариатор Jatco JF016E / RE0F10D",
+    "oem": "310203VX2A",
+    "sku": "JF016E-00212",
+    "maker": "Jatco",
+    "gears": 0,
+    "engine": "2.0–2.5 л",
+    "drive": "Полный",
+    "condition": "Восстановленная",
+    "warehouse": "Москва",
+    "warranty": 12,
+    "price": 149000,
+    "oldPrice": 165000,
+    "stock": true,
+    "qty": 2,
+    "tested": true,
+    "popular": 8,
+    "delivery": "Отправка сегодня",
+    "costPrice": 101000,
+    "reserved": 0,
+    "stocks": {
+      "Москва": {
+        "qty": 2,
+        "reserved": 0
+      }
+    }
+  },
+  {
+    "id": 12,
+    "brand": "Lexus",
+    "model": "RX",
+    "years": [
+      2009,
+      2015
+    ],
+    "type": "АКПП",
+    "code": "Aisin U660E",
+    "name": "АКПП Aisin U660E Toyota / Lexus",
+    "oem": "3050033471",
+    "sku": "U660E-00123",
+    "maker": "Aisin",
+    "gears": 6,
+    "engine": "3.5 л",
+    "drive": "Передний",
+    "condition": "Контрактная",
+    "warehouse": "Европа",
+    "warranty": 12,
+    "price": 80000,
+    "oldPrice": 90000,
+    "stock": true,
+    "qty": 1,
+    "tested": true,
+    "popular": 9,
+    "delivery": "Отправка 3–5 дней",
+    "costPrice": 54000,
+    "reserved": 0,
+    "stocks": {
+      "Европа": {
+        "qty": 1,
+        "reserved": 0
+      }
+    }
+  }
+]

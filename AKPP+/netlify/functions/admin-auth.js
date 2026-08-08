@@ -1,0 +1,2 @@
+const {authUser,json}=require("./_admin");
+exports.handler=async(event)=>{const u=authUser(event);return u?json(200,{ok:true,user:{username:u.username,name:u.name,role:u.role}}):json(401,{error:"Unauthorized"})};
